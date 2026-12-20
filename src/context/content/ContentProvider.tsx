@@ -6,7 +6,7 @@ export default function ContentProvider({ children }: React.PropsWithChildren): 
   const [content, setContent] = useState(initialContextValue);
 
   useEffect(() => {
-    fetch('/content.json')
+    fetch(`${import.meta.env.BASE_URL}content.json`)
     .then(response => response.json())
     .then(json => {
       setContent(json)

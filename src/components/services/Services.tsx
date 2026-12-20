@@ -1,41 +1,44 @@
 import { useContext } from 'react';
+import { Server, GraduationCap, Rocket, Sparkles, LayoutGrid } from 'lucide-react';
 import { ContentContext } from '../../context/content/ContentContext';
-import ServiceIcon from '../../assets/services.svg';
-import EducationIcon from '../../assets/education.svg';
-import ProductIcon from '../../assets/product.svg';
+import SectionHeader from '../common/SectionHeader';
+import { revealDelay } from '../../hooks/useRevealOnScroll';
 import './services.css';
+
+const nameToIcon = (name: string) => {
+  switch(name) {
+    case 'Web Services':
+      return <Server size={34} strokeWidth={1.75} />;
+    case 'Education':
+      return <GraduationCap size={34} strokeWidth={1.75} />;
+    case 'Product Development':
+      return <Rocket size={34} strokeWidth={1.75} />;
+    default:
+      return <Sparkles size={34} strokeWidth={1.75} />;
+  }
+}
 
 export default function Services() {
 
   const content = useContext(ContentContext);
-  const nameToIcon = (name: string) => {
-    switch(name) {
-      case 'Web Services':
-        return ServiceIcon;
-      case 'Education':
-        return EducationIcon;
-      case 'Product Development':
-        return ProductIcon;
-      default:
-        return ServiceIcon;
-    }
-  }
 
   return (
     <section id="Services">
-      <div className="section-header">
-        <h2 className="display primary dark heading">Services</h2>
-        <div className="page-description">
-          {content.service_description.map((text, idx) => <p className="text primary dark" key={idx}>{text}</p>)}
-        </div>
-      </div>
+      <SectionHeader
+        icon={<LayoutGrid size={24} />}
+        eyebrow="What I do"
+        title="Services"
+        description={content.service_description}
+      />
       <div id="service-container">
         <ul id="service-list">
           {content.services.map((service, idx) => {
             return (
-              <li className="service-card" key={idx}>
-                <img className="service-icon" src={nameToIcon(service.name)}/>
-                <h3 className="title display">{service.name}</h3>
+              <li className="service-card reveal" key={idx} style={revealDelay(idx)}>
+                <div className="service-card-header">
+                  <span className="service-icon" aria-hidden="true">{nameToIcon(service.name)}</span>
+                  <h3 className="title display">{service.name}</h3>
+                </div>
                 <p className="description text">{service.description}</p>
               </li>
             )

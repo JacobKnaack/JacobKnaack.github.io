@@ -1,80 +1,135 @@
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   list-style-type: none;
-  padding: 0;
-  justify-content: center;
+  padding: 0 20px;
+  margin: 0 auto;
+  max-width: 1100px;
 }
 
 .project-card {
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 20px;
-  /* Adjust width as needed */
-  margin: 10px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease;
-
-  /* Ensure the card takes the full space of its container */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #333;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--card-text);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s ease;
 }
 .project-card:hover {
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  transform: scale(1.05);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
 }
+
+/* the whole card is the link */
+.project-card > a {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+}
+.project-card > a:hover {
+  color: inherit;
+}
+
 .project-header {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--card-divider);
 }
-.project-header img {
-  width: 30px;
-  margin-left: 10px;
+.project-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--accent-strong);
+  background-color: var(--accent-soft);
 }
 
 .project-name {
-  font-size: 1.5em;
+  flex: 1;
+  font-size: 1.35em;
   margin: 0;
+  line-height: 1.2;
 }
 
-.project-details {
-  margin-top: 10px;
-  font-size: 14px;
+.project-link-icon {
+  flex-shrink: 0;
+  color: #999;
+  transition: color 0.2s ease, transform 0.3s var(--ease-out);
 }
-.project-data {
-  margin: 0;
+.project-card:hover .project-link-icon {
+  color: var(--accent-strong);
+  transform: translate(2px, -2px);
 }
-.project-description {
-  font-size: 0.9em;
-  line-height: 1.4;
-  margin-bottom: 10px;
+
+.project-card .project-description {
+  flex: 1;
+  font-size: 0.95em;
+  line-height: 1.5;
+  color: var(--card-muted);
+  margin: 14px 0 16px 0;
+  padding: 0;
 }
 
 .project-footer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9em;
-  color: #666;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0 0 0;
+  border-top: 1px solid var(--card-divider);
 }
+
+.project-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #555;
+  background-color: #F4F4F4;
+  border-radius: 999px;
+}
+.project-chip.chip-public {
+  color: #1e7a46;
+  background-color: #E6F4EC;
+}
+.project-chip.chip-private {
+  color: #8a5a00;
+  background-color: #FBF1DE;
+}
+
+.language-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 700px) {
   .project-grid {
-    grid-template-columns: repeat(2, 0.4fr);
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 16px;
   }
 }
 
-@media (max-width: 700px) {
-  .project-grid {
-      grid-template-columns: 0.9fr;
-    }
+.project-card .text {
+  padding-left: 0;
+  padding-right: 0;
 }

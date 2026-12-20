@@ -1,0 +1,46 @@
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border: 1px solid rgba(255, 127, 80, 0.35);
+  margin-bottom: 12px;
+}
+
+.section-header .section-eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title {
+  margin: 6px 0 0 0;
+}
+
+.section-rule {
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 14px auto 8px auto;
+  border-radius: 3px;
+  background: var(--accent);
+  transform-origin: center;
+  transform: scaleX(0);
+  transition: transform 0.8s var(--ease-out) 0.2s;
+}
+.section-header.is-visible .section-rule {
+  transform: scaleX(1);
+}

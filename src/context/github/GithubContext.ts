@@ -1,6 +1,6 @@
 import { createContext } from 'react';
 
-const GITHUB_API_URL = '/github.json';
+const GITHUB_API_URL = `${import.meta.env.BASE_URL}github.json`;
 
 export type Project = {
   name: string;

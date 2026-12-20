@@ -108,3 +108,80 @@ button.light:hover {
     background-color: #f9f9f9;
   }
 }
+
+/* ------------------------------------------------------------------
+   Design polish: shared tokens, motion and accessibility helpers
+------------------------------------------------------------------- */
+:root {
+  --accent: #FF7F50;          /* coral, matches nav + buttons */
+  --accent-strong: #EE6C4D;
+  --accent-soft: rgba(255, 127, 80, 0.12);
+  --card-bg: #FFFFFF;
+  --card-border: #ECECEC;
+  --card-divider: #F0F0F0;
+  --card-text: #333333;
+  --card-muted: #666666;
+  --card-radius: 12px;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.22);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 72px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* scroll reveal: elements stay hidden until they enter the viewport, then slide up.
+   Uses an animation (fill: backwards) so it never fights hover transforms afterwards. */
+.reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: fade-up 0.7s var(--ease-out) backwards;
+  animation-delay: calc(var(--reveal-index, 0) * 90ms);
+}
+
+/* icon helpers */
+.icon-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-inline svg {
+  flex-shrink: 0;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal:not(.is-visible) {
+    opacity: 1;
+  }
+}

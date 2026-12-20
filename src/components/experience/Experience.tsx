@@ -1,5 +1,7 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { Briefcase, Building2, CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ContentContext } from '../../context/content/ContentContext';
+import SectionHeader from '../common/SectionHeader';
 import './experience.css';
 
 interface CardProps {
@@ -7,17 +9,24 @@ interface CardProps {
   title: string;
   subtitle: string;
   description: string;
+  current: boolean;
 }
 
-const Card = ({ date, title, subtitle, description }: CardProps) => {
+const Card = ({ date, title, subtitle, description, current }: CardProps) => {
   return (
-    <div className="card">
-      <div>
-        <h3 className="card-date text">{date}</h3>
+    <div className={`card ${current ? 'card-current' : ''}`}>
+      <div className="card-header">
+        <span className="card-date text">
+          <CalendarDays size={14} aria-hidden="true" />
+          {date}
+        </span>
         <p className="card-title display">{title}</p>
-        <p className="card-subtitle text">{subtitle}</p>
+        <p className="card-subtitle text">
+          <Building2 size={16} aria-hidden="true" />
+          {subtitle}
+        </p>
       </div>
-      <div>
+      <div className="card-body">
         <p className="card-description text">{description}</p>
       </div>
     </div>
@@ -29,8 +38,31 @@ export default function Experience() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const content = useContext(ContentContext);
+
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollPrev(el.scrollLeft > 4);
+    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons);
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, [updateScrollButtons, content.experiences]);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const card = el.querySelector('li');
+    const step = card ? card.getBoundingClientRect().width : 320;
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (scrollRef.current) {
@@ -52,59 +84,69 @@ export default function Experience() {
     setIsDragging(false);
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (scrollRef.current) {
-      setIsDragging(true);
-      setStartX(e.touches[0].pageX - scrollRef.current.offsetLeft);
-      setScrollLeft(scrollRef.current.scrollLeft);
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      scrollByCard(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      scrollByCard(-1);
     }
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (scrollRef.current) {
-      setIsDragging(true);
-      setStartX(e.touches[0].pageX - scrollRef.current.offsetLeft);
-      setScrollLeft(scrollRef.current.scrollLeft);
-    }
-  };
-
-  const handleTouchEnd = () => {
-    setIsDragging(false);
   };
 
   return (
     <section id="Experience">
-      <div className="section-header">
-        <h2 className="display primary dark heading">My Experiences</h2>
-        <div className="page-description primary dark text">
-          {content.experience_description.map((text, idx) => <p className="description" key={idx}>{text}</p>)}
-        </div>
-      </div>
-      <div className="card-list-container">
+      <SectionHeader
+        icon={<Briefcase size={24} />}
+        eyebrow="Where I've worked"
+        title="My Experiences"
+        description={content.experience_description}
+      />
+      <div className="card-list-container reveal">
+        <button
+          type="button"
+          className="carousel-button prev"
+          onClick={() => scrollByCard(-1)}
+          disabled={!canScrollPrev}
+          aria-label="Previous experience"
+        >
+          <ChevronLeft size={22} />
+        </button>
         <ul
           ref={scrollRef}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp} // Stop dragging if mouse leaves the element
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          className="card-list"
+          onScroll={updateScrollButtons}
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
+          aria-label="Work experience, scroll horizontally"
+          className={`card-list ${isDragging ? 'dragging' : ''}`}
         >
           {content.experiences.map((experience, idx) => {
             return (
               <li key={idx}>
-                <Card 
-                  date={`${experience.dates.start} - ${experience.dates.end}`}
+                <Card
+                  date={`${experience.dates.start} – ${experience.dates.end}`}
                   title={experience.title}
                   subtitle={experience.company}
                   description={experience.description}
+                  current={experience.dates.end.toLowerCase() === 'current'}
                 />
               </li>
             )
           })}
         </ul>
+        <button
+          type="button"
+          className="carousel-button next"
+          onClick={() => scrollByCard(1)}
+          disabled={!canScrollNext}
+          aria-label="Next experience"
+        >
+          <ChevronRight size={22} />
+        </button>
       </div>
     </section>
   )

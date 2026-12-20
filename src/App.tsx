@@ -5,29 +5,32 @@ import Services from './components/services/Services';
 import Projects from './components/projects/Projects';
 import Experience from './components/experience/Experience';
 import Contact from './components/contact/Contact';
+import BackToTop from './components/common/BackToTop';
+import useRevealOnScroll from './hooks/useRevealOnScroll';
 import './App.css';
 
-function App() {
+const navItems = [{
+  text: "Home",
+  url: '/'
+}, {
+  text: 'About',
+  url: '#About'
+}, {
+  text: 'Services',
+  url: '#Services'
+}, {
+  text: 'Projects',
+  url: '#Projects'
+}, {
+  text: 'Experience',
+  url: '#Experience'
+}, {
+  text: 'Contact',
+  url: '#Contact'
+}]
 
-  const navItems = [{
-    text: "Home",
-    url: '/'
-  }, {
-    text: 'About',
-    url: '#About'
-  }, {
-    text: 'Services',
-    url: '#Services'
-  }, {
-    text: 'Projects',
-    url: '#Projects'
-  }, {
-    text: 'Experience',
-    url: '#Experience'
-  }, {
-    text: 'Contact',
-    url: '#Contact'
-  }]
+function App() {
+  useRevealOnScroll();
 
   return (
     <>
@@ -40,6 +43,7 @@ function App() {
         <Experience />
         <Contact />
       </main>
+      <BackToTop />
     </>
   )
 }

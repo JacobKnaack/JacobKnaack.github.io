@@ -1,9 +1,11 @@
 import React, { useEffect, useState, useContext } from 'react';
+import { ArrowRight, ChevronLeft, CircleCheck, Pencil, Send } from 'lucide-react';
 import { MessageContext } from '../../context/messages/MessagesContext';
 
 const FormSubmitted = () => {
   return (
     <div className="form-submitted">
+      <CircleCheck className="form-submitted-icon" size={44} aria-hidden="true" />
       <h2>Thanks for reaching out!</h2>
       <p>I'll get back to you shortly.</p>
     </div>
@@ -143,7 +145,10 @@ const ContactForm = () => {
           {step > 1 && (
             <div id="email-answer">
               <h4>Email</h4>
-              <p className="email-text" onClick={handleBack}>{answers.email}</p>
+              <button type="button" className="email-text" onClick={handleBack} aria-label={`Edit email ${answers.email}`}>
+                {answers.email}
+                <Pencil size={14} aria-hidden="true" />
+              </button>
             </div>
           )}
   
@@ -188,11 +193,13 @@ const ContactForm = () => {
               <div>
                 {step > 1 && (
                   <button type="button" onClick={handleBack}>
+                    <ChevronLeft size={16} aria-hidden="true" />
                     Back
                   </button>
                 )}
                 <button type="submit">
                   {step === 2 ? 'Submit' : 'Next'}
+                  {step === 2 ? <Send size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
                 </button>
               </div>
             )

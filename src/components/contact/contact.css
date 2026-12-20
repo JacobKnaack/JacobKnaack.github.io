@@ -14,24 +14,107 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.contact-info-container > .reveal:not(.contact-details) {
+  width: 100%;
+}
+
+.contact-details {
+  width: 50%;
+  box-sizing: border-box;
+  padding: 24px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--card-radius);
+}
+
+.contact-detail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px 24px;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  min-width: 0;
+}
+.contact-detail > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-detail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.contact-detail .text {
+  padding: 0;
+}
+.contact-detail .contact-detail-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(251, 234, 235, 0.65);
+}
+.contact-detail .contact-detail-value {
+  font-size: 1rem;
+  color: var(--primary-text-color-dark);
+  overflow-wrap: anywhere;
+}
+a.contact-detail-value {
+  transition: color 0.2s ease;
+}
+a.contact-detail-value:hover {
+  color: var(--accent);
 }
 
 .contact-info-social-container {
   display: flex;
   flex-direction: row;
   justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .contact-link {
-  margin: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--primary-text-color-dark);
+  background-color: rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.contact-link img {
-  width: 30px;
-}
-
-.contact-link img:hover {
-  transform: scale(1.2);
+.contact-link:hover {
+  color: white;
+  background-color: var(--accent);
+  transform: translateY(-3px);
 }
 
 .form-container {
@@ -43,11 +126,13 @@
 
 .contact-form, .form-submitted {
   width: 50%;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 20px;
   background-color: #f0f0f0;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-md);
 }
 #email-answer {
   display: flex;
@@ -107,24 +192,55 @@ textarea {
   cursor: pointer;
   transition: background-color 0.3s;
 }
-.email-text:hover {
+.contact-form .email-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: black;
+  background-color: #fff;
+}
+.contact-form .email-text:hover {
   color: #007bff;
+  background-color: #fff;
+}
+.form-submitted-icon {
+  color: #2e9d5b;
 }
 
-button[type="submit"] {
-  background-color: #EE6C4D;
+.contact-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
 }
-button:hover {
-  background-color: #4f4f4f;
+.contact-form button[type="submit"] {
+  background-color: #EE6C4D;
   color: white;
 }
-button[type="button"] {
-  background-color: #f5f5f5;
+.contact-form button:hover {
+  background-color: #4f4f4f;
+  color: white;
+  transform: translateY(-1px);
+}
+.contact-form button[type="button"] {
+  background-color: #e6e6e6;
   color: black;
   margin-right: 10px;
 }
-button[type="button"]:hover {
-  background-color: #e0e0e0;
+.contact-form button[type="button"]:hover {
+  background-color: #d6d6d6;
+  color: black;
+}
+input[type='email']:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input[type='email'],
+textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-submitted h2 {
@@ -183,8 +299,14 @@ button[type="button"]:hover {
   font-size: 16px;
 }
 
+.form-submitted {
+  animation: fade-up 0.5s var(--ease-out) both;
+}
+
 @media only screen and (max-width: 768px) {
-  .contact-form {
+  .contact-form,
+  .form-submitted,
+  .contact-details {
     width: 80%;
   }
 }

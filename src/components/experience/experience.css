@@ -1,45 +1,96 @@
 .card {
-  min-height: 400px;
-  border-radius: 8px;
-  padding: 16px;
-  margin: 0 70px;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 360px;
+  height: 100%;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  padding: 22px 20px 20px 20px;
   width: 300px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  background-color: #fff;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--card-bg);
   display: flex;
   flex-direction: column;
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s ease;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #D9D9D9;
+  transition: background-color 0.3s ease;
+}
+.card.card-current::before,
+.card:hover::before {
+  background: var(--accent);
 }
 .card:hover {
-  transform: scale(1.05);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
 }
 
-.card-date {
-  font-size: 18px;
-  color: #666;
+.card .text {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.card-header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--card-divider);
+}
+
+.card .card-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  background-color: #F4F4F4;
+  border-radius: 999px;
 }
 
 .card-title {
-  font-size: 25px;
+  font-size: 1.45rem;
   font-weight: bold;
-  margin: 12px 0;
-  color: #333;
+  line-height: 1.25;
+  margin: 14px 0 8px 0;
+  color: var(--card-text);
 }
 
-.card-subtitle {
+.card .card-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
   font-style: italic;
-  margin-top: 4px;
-  color: #666;
+  margin: 0;
+  color: var(--accent-strong);
 }
 
-.card-description {
-  font-size: 16px;
-  margin-top: 8px;
-  color: #666;
+.card-body {
+  padding-top: 4px;
 }
 
-/* src/components/CardList.css */
+.card .card-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-top: 10px;
+  color: var(--card-muted);
+}
+
+/* carousel */
 .card-list-container {
   display: flex;
+  align-items: center;
   justify-content: center;
   position: relative;
   padding: 16px;
@@ -52,27 +103,67 @@
   margin: 0 auto;
   display: flex;
   flex-direction: row;
+  align-items: stretch;
+  gap: 40px;
   overflow-x: auto;
-  padding: 16px;
+  padding: 24px 60px;
   scroll-behavior: smooth;
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    /* Fading effect */
+  scroll-snap-type: x proximity;
+  cursor: grab;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   -webkit-user-select: none;
-    /* Chrome, Safari */
   -moz-user-select: none;
-  /* Firefox */
   -ms-user-select: none;
-  /* Internet Explorer/Edge */
   user-select: none;
-  /* Standard */
+  scrollbar-width: none;
+}
+.card-list.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.card-list > li {
+  scroll-snap-align: center;
 }
 
 .card-list::-webkit-scrollbar {
   display: none;
 }
 
-.card-list > :first-child {
-  margin-left: 35px;
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--card-text);
+  background-color: white;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-50%);
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.carousel-button.prev {
+  left: 8px;
+}
+.carousel-button.next {
+  right: 8px;
+}
+.carousel-button:hover:not(:disabled) {
+  color: white;
+  background-color: var(--accent);
+}
+.carousel-button:disabled {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (max-width: 400px) {
@@ -81,5 +172,13 @@
   }
   .card-list {
     width: 100%;
+    padding: 24px 20px;
+    gap: 20px;
+  }
+  .card {
+    width: 260px;
+  }
+  .carousel-button {
+    display: none;
   }
 }

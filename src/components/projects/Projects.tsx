@@ -1,13 +1,10 @@
 import { useContext } from 'react';
+import { ExternalLink, FolderGit2, Globe, Lock, Star, GitFork } from 'lucide-react';
 import { ContentContext } from '../../context/content/ContentContext';
 import { GithubContext } from '../../context/github/GithubContext';
-import GhIcon from '../../assets/github.svg';
+import SectionHeader from '../common/SectionHeader';
+import { revealDelay } from '../../hooks/useRevealOnScroll';
 import './projects.css';
-
-interface ProjectDetailsProps {
-  label: string;
-  text: string;
-}
 
 type Project = {
   name: string;
@@ -21,26 +18,52 @@ type Project = {
 
 interface ProjectItemProps {
   project: Project;
+  index: number;
 }
 
-const ProjectDetail = ({ label, text }: ProjectDetailsProps) => {
-  return <p className="text project-data"><strong>{label}</strong> {text}</p>
-}
+// GitHub-style language colors for the little dot on each card
+const languageColors: Record<string, string> = {
+  JavaScript: '#f1e05a',
+  TypeScript: '#3178c6',
+  CSS: '#563d7c',
+  HTML: '#e34c26',
+  Python: '#3572A5',
+};
 
-export const ProjectItem = ({ project }: ProjectItemProps) => {
+export const ProjectItem = ({ project, index }: ProjectItemProps) => {
+  const isPublic = project.visibility === 'public';
   return (
-    <li className='project-card'>
-      <a href={project.url} target="_blank">
+    <li className="project-card reveal" style={revealDelay(index % 2)}>
+      <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} (opens in a new tab)`}>
         <div className="project-header">
+          <span className="project-icon" aria-hidden="true"><FolderGit2 size={20} /></span>
           <h3 className="display project-name">{project.name}</h3>
-          <img src={GhIcon} />
+          <ExternalLink className="project-link-icon" size={18} aria-hidden="true" />
         </div>
         <p className="project-description text">{project.description}</p>
-        <div className="project-details">
-          <ProjectDetail label="Language: " text={project.language} />
-          <ProjectDetail label="Visibility:" text={project.visibility} />
-          {project.stars ? <ProjectDetail label="Stars: " text={project.stars} /> : null}
-          {project.forks ? <ProjectDetail label="Forks: " text={project.forks} /> : null}
+        <div className="project-footer text">
+          <span className="project-chip">
+            <span
+              className="language-dot"
+              style={{ backgroundColor: languageColors[project.language] ?? '#999' }}
+              aria-hidden="true"
+            />
+            {project.language}
+          </span>
+          <span className={`project-chip ${isPublic ? 'chip-public' : 'chip-private'}`}>
+            {isPublic ? <Globe size={14} aria-hidden="true" /> : <Lock size={14} aria-hidden="true" />}
+            {isPublic ? 'Public' : 'Private'}
+          </span>
+          {project.stars ? (
+            <span className="project-chip" title="Stars">
+              <Star size={14} aria-hidden="true" />{project.stars}
+            </span>
+          ) : null}
+          {project.forks ? (
+            <span className="project-chip" title="Forks">
+              <GitFork size={14} aria-hidden="true" />{project.forks}
+            </span>
+          ) : null}
         </div>
       </a>
     </li>
@@ -54,15 +77,15 @@ export default function Projects() {
 
   return (
     <section id="Projects">
-      <div className="section-header">
-        <h2 className="display primary dark heading">Projects</h2>
-        <div className="page-description">
-          {content.project_description.map((text, idx) => <p className="text primary dark" key={idx}>{text}</p>)}
-        </div>
-      </div>
+      <SectionHeader
+        icon={<FolderGit2 size={24} />}
+        eyebrow="Selected work"
+        title="Projects"
+        description={content.project_description}
+      />
       <div className="projects-container">
         <ul className="project-grid">
-          {repositories.map((project, idx) => <ProjectItem key={idx} project={project} />)}
+          {repositories.map((project, idx) => <ProjectItem key={idx} index={idx} project={project} />)}
         </ul>
       </div>
     </section>
