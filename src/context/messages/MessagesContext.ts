@@ -67,7 +67,7 @@ export const loadUser = (): UserProfile => {
     }
   } catch (e) {
     console.error('load user error', e);
-    throw new Error('LOAD USER ERROR: unable to load user profile');
+    throw new Error('LOAD USER ERROR: unable to load user profile', { cause: e });
   }
 }
 
@@ -78,7 +78,7 @@ export const saveUser = (userProfile: UserProfile): UserProfile => {
     return userProfile;
   } catch (e) {
     console.error('save user error', e);
-    throw new Error('Unable to save user Profile');
+    throw new Error('Unable to save user Profile', { cause: e });
   }
 }
 
@@ -96,7 +96,7 @@ export const sendMessage = async ({ email, text }: Message): Promise<{status: nu
     return { status: response.status, timestamp };
   } catch (e: unknown) {
     console.error(e);
-    throw new Error('SEND MESSAGE ERROR:Unable to send message to message service');
+    throw new Error('SEND MESSAGE ERROR:Unable to send message to message service', { cause: e });
   }
 }
 

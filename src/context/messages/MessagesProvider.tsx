@@ -17,10 +17,18 @@ export interface MessageContextType {
   loadUser: () => void;
 }
 
+// Restores the saved profile, clearing a previous submission once the wait period has passed.
+const initProfile = (): UserProfile => {
+  const saved = loadUser();
+  if (saved.hasSubmitted && validateTimeStamp(saved.submittedAt)) {
+    return profileReducer(saved, { type: 'RESET_SUBMIT' });
+  }
+  return saved;
+};
+
 export default function MessagesProvider({ children }: React.PropsWithChildren) {
 
-  const userProfile = loadUser();
-  const [profile, dispatch] = useReducer(profileReducer, userProfile);
+  const [profile, dispatch] = useReducer(profileReducer, undefined, initProfile);
   const [awaitingResponse, setAwaitingResponse] = useState(false);
 
   const handleRegister = useCallback((
@@ -47,7 +55,7 @@ export default function MessagesProvider({ children }: React.PropsWithChildren) 
         }
       } catch(e) {
         dispatch({ type: 'RESET_SUBMIT' });
-        throw new Error('Message Provider send message error');
+        throw new Error('Message Provider send message error', { cause: e });
       } finally {
         setAwaitingResponse(false);
       }
@@ -59,15 +67,6 @@ export default function MessagesProvider({ children }: React.PropsWithChildren) 
   useEffect(() => {
     saveUser(profile);
   }, [profile]);
-
-  useEffect(() => {
-    if (userProfile) {
-      handleRegister(userProfile.email);
-      if (validateTimeStamp(userProfile.submittedAt) && profile.hasSubmitted === true) {
-        dispatch({ type: 'RESET_SUBMIT' });
-      }
-    }
-  }, []);
 
   return (
     <MessageContext.Provider value={{ profile, awaitingResponse, handleRegister, handleMessageSubmit, loadUser }}>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext } from 'react';
+import React, { useState, useContext } from 'react';
 import { ArrowRight, ChevronLeft, CircleCheck, Pencil, Send } from 'lucide-react';
 import { MessageContext } from '../../context/messages/MessagesContext';
 
@@ -37,19 +37,14 @@ const ContactForm = () => {
     handleRegister,
     awaitingResponse
   } = useContext(MessageContext);
-  const [step, setStep] = useState(1);
+  // A saved profile already has an email, so skip straight to the message step.
+  const [step, setStep] = useState(profile.email ? 2 : 1);
   const [answers, setAnswers] = useState({
     email:  profile ? profile.email : '',
     message: ''
   });
   const [inputValue, setInputValue] = useState('');
   const [error, setError] = useState('');
-  useEffect(() => {
-    if (profile.email) {
-      setAnswers((a) => ({ ...a, email: profile.email, }));
-      setStep(2);
-    }
-  }, [profile]);
 
   const handleFormError = (message: string) => {
     setError(message);
