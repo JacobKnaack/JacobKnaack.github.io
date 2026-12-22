@@ -24,6 +24,20 @@ export type Hero = {
   subtitle: string;
 }
 
+export type AboutFact = {
+  /** one of the icon names About.tsx knows: code, teach, globe */
+  icon: string;
+  value: string;
+  label: string;
+}
+
+export type About = {
+  lead: string;
+  highlight: string;
+  lead_end: string;
+  facts: AboutFact[];
+}
+
 export type ContactInfo = {
   location: string;
   phone: string;
@@ -36,6 +50,7 @@ export type ContactInfo = {
 export interface IContent {
   title: string;
   hero: Hero;
+  about: About;
   about_description: string[];
   project_description: string[];
   service_description: string[];
@@ -53,6 +68,12 @@ export const initialContextValue: IContent = {
     highlight: "",
     headline_end: "",
     subtitle: ""
+  },
+  about: {
+    lead: "",
+    highlight: "",
+    lead_end: "",
+    facts: []
   },
   about_description: [],
   service_description: [],

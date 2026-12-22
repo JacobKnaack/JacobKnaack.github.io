@@ -6,7 +6,17 @@
     "headline_end": ", and I teach others about software development.",
     "subtitle": "Full stack developer in Seattle working in React, TypeScript and Node. Former lead instructor and curriculum developer."
   },
-  "about_description": ["I build web services and teach software development in the Seattle Area.", "I enjoy working with clients and stakeholders to create products that are exciting, and unique, while keeping real world objectives in focus.", "I have a diverse background in Psychology, Research, Education, Software and Computer Science."],
+  "about": {
+    "lead": "I build web services and teach",
+    "highlight": "software development",
+    "lead_end": " in the Seattle Area.",
+    "facts": [
+      { "icon": "code", "value": "Since 2017", "label": "Building software for the web" },
+      { "icon": "teach", "value": "5 years", "label": "Lead instructor at Code Fellows" },
+      { "icon": "globe", "value": "US + Jordan", "label": "My curriculum is taught in 4 states and Jordan" }
+    ]
+  },
+  "about_description": ["I enjoy working with clients and stakeholders to create products that are exciting, and unique, while keeping real world objectives in focus.", "I have a diverse background in Psychology, Research, Education, Software and Computer Science."],
   "service_description": ["Here's what I can do for you."],
   "services": [{
       "name": "Web Services",
