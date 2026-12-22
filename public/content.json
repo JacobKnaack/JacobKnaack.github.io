@@ -1,8 +1,11 @@
 {
   "title": "Jacob Knaack",
-  "welcome_message": "You made it!",
-  "introduction": "My name is Jacob.",
-  "profile_statement": "I am a Software Engineer, Educator, and Curriculum Developer.  How can I help you today?",
+  "hero": {
+    "headline": "Hi, I'm Jacob. I build",
+    "highlight": "full stack web apps",
+    "headline_end": ", and I teach others to build them too.",
+    "subtitle": "Full stack developer in Seattle working in React, TypeScript and Node. Former lead instructor and curriculum developer at Code Fellows."
+  },
   "about_description": ["I build web services and teach software development in the Seattle Area.", "I enjoy working with clients and stakeholders to create products that are exciting, and unique, while keeping real world objectives in focus.", "I have a diverse background in Psychology, Research, Education, Software and Computer Science."],
   "service_description": ["Here's what I can do for you."],
   "services": [{

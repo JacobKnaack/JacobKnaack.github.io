@@ -113,9 +113,18 @@ button.light:hover {
    Design polish: shared tokens, motion and accessibility helpers
 ------------------------------------------------------------------- */
 :root {
-  --accent: #FF7F50;          /* coral, matches nav + buttons */
+  /* palette: coral leads, teal and navy (from the portrait) support, gold highlights */
+  --accent: #FF7F50;          /* coral: main button, key phrases */
   --accent-strong: #EE6C4D;
   --accent-soft: rgba(255, 127, 80, 0.12);
+  --secondary: #7CC6BC;       /* lagoon teal: icons, links, second button */
+  --secondary-deep: #1F6B63;  /* deep teal: teal text and icons on white */
+  --secondary-soft: rgba(124, 198, 188, 0.14);
+  --secondary-tint: #E3F3F0;
+  --highlight: #F4C55C;       /* sunflower: small highlights */
+  --highlight-deep: #7A5A0B;
+  --highlight-tint: #FDF1D6;
+  --ink: #24343B;             /* harbor navy: nav bar, text on white */
   --card-bg: #FFFFFF;
   --card-border: #ECECEC;
   --card-divider: #F0F0F0;

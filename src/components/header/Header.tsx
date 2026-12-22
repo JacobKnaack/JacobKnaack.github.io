@@ -1,19 +1,22 @@
 import { useContext } from 'react';
 import { Send, FileText } from 'lucide-react';
 import { ContentContext } from '../../context/content/ContentContext';
-import portrait from '/portrait.png';
+import portrait from '/portrait-cutout.png';
 import './header.css';
 
 export default function Header() {
 
-  const content = useContext(ContentContext);
+  const { hero } = useContext(ContentContext);
 
   return (
     <section id="Header">
-      <div className="column header-copy">
-        <h2 id="welcome" className="display primary dark">{content.welcome_message}</h2>
-        <p id="introduction" className="text secondary dark">{content.introduction}</p>
-        <p className="description text primary dark">{content.profile_statement}</p>
+      <div className="header-copy">
+        <h1 className="hero-headline display primary dark">
+          {hero.headline}{' '}
+          <span className="hero-highlight">{hero.highlight}</span>
+          {hero.headline_end}
+        </h1>
+        <p className="hero-subtitle text primary dark">{hero.subtitle}</p>
         <div className="button-row">
           <a className="button-link" href="#Contact">
             <Send size={18} aria-hidden="true" />
@@ -30,8 +33,14 @@ export default function Header() {
           </a>
         </div>
       </div>
-      <div className="column header-portrait">
-        <img className="header-image" src={portrait} alt="Jacob Knaack, Web Developer, Instructor, Product Designer"/>
+      <div className="hero-portrait">
+        <span className="hero-dot hero-dot-gold" aria-hidden="true" />
+        <span className="hero-ring" aria-hidden="true" />
+        <span className="hero-dot hero-dot-teal" aria-hidden="true" />
+        <div className="hero-portrait-clip">
+          <span className="hero-circle" aria-hidden="true" />
+          <img className="hero-image" src={portrait} alt="Jacob Knaack, full stack developer" />
+        </div>
       </div>
     </section>
   )

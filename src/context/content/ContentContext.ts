@@ -17,6 +17,13 @@ export type ExperienceDate = {
   end: string;
 }
 
+export type Hero = {
+  headline: string;
+  highlight: string;
+  headline_end: string;
+  subtitle: string;
+}
+
 export type ContactInfo = {
   location: string;
   phone: string;
@@ -28,9 +35,7 @@ export type ContactInfo = {
 /** Define types for context content */
 export interface IContent {
   title: string;
-  welcome_message: string;
-  introduction: string;
-  profile_statement: string;
+  hero: Hero;
   about_description: string[];
   project_description: string[];
   service_description: string[];
@@ -43,9 +48,12 @@ export interface IContent {
 
 export const initialContextValue: IContent = {
   title: "",
-  welcome_message: "",
-  introduction: "",
-  profile_statement: "",
+  hero: {
+    headline: "",
+    highlight: "",
+    headline_end: "",
+    subtitle: ""
+  },
   about_description: [],
   service_description: [],
   services: [],
