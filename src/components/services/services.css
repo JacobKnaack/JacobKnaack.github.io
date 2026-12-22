@@ -19,6 +19,21 @@
   text-align: center;
 }
 /* coral accent bar along the top edge */
+.service-card {
+  --card-color: var(--secondary);
+  --card-tint: var(--secondary-tint);
+  --card-deep: var(--secondary-deep);
+}
+.service-card:nth-child(3n + 2) {
+  --card-color: var(--accent);
+  --card-tint: #FFE9E0;
+  --card-deep: #A8401A;
+}
+.service-card:nth-child(3n + 3) {
+  --card-color: var(--highlight);
+  --card-tint: var(--highlight-tint);
+  --card-deep: var(--highlight-deep);
+}
 .service-card::before {
   content: '';
   position: absolute;
@@ -26,7 +41,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--accent);
+  background: var(--card-color);
 }
 .service-card {
   transition:
@@ -51,14 +66,14 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  color: var(--accent-strong);
-  background-color: var(--accent-soft);
+  color: var(--card-deep);
+  background-color: var(--card-tint);
   transition: transform 0.4s var(--ease-out), background-color 0.3s ease, color 0.3s ease;
 }
 .service-card:hover .service-icon {
   transform: scale(1.08) rotate(-6deg);
-  color: white;
-  background-color: var(--accent);
+  color: var(--card-deep);
+  background-color: var(--card-color);
 }
 
 .service-card .title {

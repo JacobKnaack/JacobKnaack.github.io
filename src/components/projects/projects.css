@@ -11,7 +11,7 @@
 .project-card {
   background-color: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--secondary);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-sm);
   color: var(--card-text);
@@ -52,8 +52,8 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  color: var(--accent-strong);
-  background-color: var(--accent-soft);
+  color: var(--secondary-deep);
+  background-color: var(--secondary-tint);
 }
 
 .project-name {
@@ -69,7 +69,7 @@
   transition: color 0.2s ease, transform 0.3s var(--ease-out);
 }
 .project-card:hover .project-link-icon {
-  color: var(--accent-strong);
+  color: var(--secondary-deep);
   transform: translate(2px, -2px);
 }
 

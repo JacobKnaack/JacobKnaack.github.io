@@ -11,9 +11,9 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  color: var(--accent);
-  background-color: var(--accent-soft);
-  border: 1px solid rgba(255, 127, 80, 0.35);
+  color: var(--secondary);
+  background-color: var(--secondary-soft);
+  border: 1px solid rgba(124, 198, 188, 0.4);
   margin-bottom: 12px;
 }
 
@@ -23,7 +23,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--secondary);
 }
 
 .section-title {
@@ -36,7 +36,7 @@
   height: 3px;
   margin: 14px auto 8px auto;
   border-radius: 3px;
-  background: var(--accent);
+  background: var(--secondary);
   transform-origin: center;
   transform: scaleX(0);
   transition: transform 0.8s var(--ease-out) 0.2s;

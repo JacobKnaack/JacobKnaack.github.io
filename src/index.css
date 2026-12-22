@@ -142,7 +142,7 @@ html {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--secondary);
   outline-offset: 3px;
   border-radius: 4px;
 }

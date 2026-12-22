@@ -26,8 +26,10 @@
   background: #D9D9D9;
   transition: background-color 0.3s ease;
 }
-.card.card-current::before,
 .card:hover::before {
+  background: var(--secondary);
+}
+.card.card-current::before {
   background: var(--accent);
 }
 .card:hover {
@@ -73,7 +75,7 @@
   font-size: 1rem;
   font-style: italic;
   margin: 0;
-  color: var(--accent-strong);
+  color: var(--secondary-deep);
 }
 
 .card-body {
@@ -158,8 +160,8 @@
   right: 8px;
 }
 .carousel-button:hover:not(:disabled) {
-  color: white;
-  background-color: var(--accent);
+  color: var(--ink);
+  background-color: var(--secondary);
 }
 .carousel-button:disabled {
   opacity: 0;

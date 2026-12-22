@@ -60,8 +60,8 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  color: var(--accent);
-  background-color: var(--accent-soft);
+  color: var(--secondary);
+  background-color: var(--secondary-soft);
 }
 
 .contact-detail .text {
@@ -83,7 +83,7 @@ a.contact-detail-value {
   transition: color 0.2s ease;
 }
 a.contact-detail-value:hover {
-  color: var(--accent);
+  color: var(--secondary);
 }
 
 .contact-info-social-container {
@@ -112,8 +112,8 @@ a.contact-detail-value:hover {
 }
 
 .contact-link:hover {
-  color: white;
-  background-color: var(--accent);
+  color: var(--ink);
+  background-color: var(--secondary);
   transform: translateY(-3px);
 }
 
@@ -130,7 +130,7 @@ a.contact-detail-value:hover {
   margin: 0 auto;
   padding: 20px;
   background-color: #f0f0f0;
-  border-top: 4px solid var(--accent);
+  border-top: 4px solid var(--secondary);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-md);
 }
@@ -215,8 +215,9 @@ textarea {
   transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
 }
 .contact-form button[type="submit"] {
-  background-color: #EE6C4D;
-  color: white;
+  background-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
 }
 .contact-form button:hover {
   background-color: #4f4f4f;
@@ -235,8 +236,8 @@ textarea {
 input[type='email']:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--secondary-deep);
+  box-shadow: 0 0 0 3px var(--secondary-soft);
 }
 input[type='email'],
 textarea {

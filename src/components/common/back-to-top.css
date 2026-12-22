@@ -10,8 +10,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: white;
-  background-color: var(--accent);
+  color: var(--ink);
+  background-color: var(--secondary);
   box-shadow: var(--shadow-md);
   opacity: 0;
   pointer-events: none;
@@ -27,7 +27,7 @@
   transform: none;
 }
 .back-to-top:hover {
-  color: white;
-  background-color: var(--accent-strong);
+  color: var(--ink);
+  background-color: #9AD6CE;
   transform: translateY(-3px);
 }

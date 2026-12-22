@@ -3,9 +3,9 @@
   top: 0;
   left: 0;
   width: calc(100vw - 40px);
-  background-color: coral;
+  background-color: var(--ink);
   padding: 10px 20px;
-  color: white;
+  color: var(--primary-text-color-dark);
   z-index: 10000;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   transition:
@@ -16,7 +16,7 @@
 #nav-container.scrolled {
   padding-top: 2px;
   padding-bottom: 2px;
-  background-color: rgba(255, 127, 80, 0.94);
+  background-color: rgba(36, 52, 59, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
@@ -32,7 +32,7 @@
 
 .nav-title-link,
 .nav-title-link:hover {
-  color: white;
+  color: var(--primary-text-color-dark);
 }
 
 #nav-title {
@@ -74,7 +74,7 @@
 }
 
 .nav-item-list a {
-  color: white;
+  color: var(--primary-text-color-dark);
   text-decoration: none;
   padding: 5px 10px;
   position: relative;
@@ -90,14 +90,17 @@
   bottom: -2px;
   height: 2px;
   border-radius: 2px;
-  background-color: white;
+  background-color: var(--secondary);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s var(--ease-out);
 }
 
 .nav-item-list a:hover {
-  color: #fff;
+  color: var(--secondary);
+}
+.nav-item-list a.active {
+  color: var(--secondary);
 }
 .nav-item-list a:hover::after,
 .nav-item-list a.active::after {
@@ -130,7 +133,7 @@
     right: 10px;
     top: 64px;
     min-width: 180px;
-    background-color: coral;
+    background-color: var(--ink);
     padding: 10px;
     border-radius: 10px;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
@@ -148,7 +151,7 @@
   }
   .nav-item-list a:hover,
   .nav-item-list a.active {
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: rgba(124, 198, 188, 0.16);
   }
   .modal-button {
     display: inline-flex;
