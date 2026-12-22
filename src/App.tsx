@@ -1,4 +1,4 @@
-import { Home, User, LayoutGrid, FolderGit2, Briefcase, MessageCircle } from 'lucide-react';
+import { Home, User, LayoutGrid, FolderGit2, Briefcase, Send } from 'lucide-react';
 import Nav from './components/nav/Nav';
 import Header from './components/header/Header';
 import About from './components/about/About';
@@ -17,7 +17,7 @@ const sections = [
   { id: 'Services', text: 'Services', icon: LayoutGrid },
   { id: 'Projects', text: 'Projects', icon: FolderGit2 },
   { id: 'Experience', text: 'Experience', icon: Briefcase },
-  { id: 'Contact', text: 'Contact', icon: MessageCircle },
+  { id: 'Contact', text: 'Contact', icon: Send },
 ];
 // the hero menu and the top bar skip Home, and skip Contact since Contact Me covers it
 const menuItems = sections.filter(s => s.id !== 'Header' && s.id !== 'Contact');

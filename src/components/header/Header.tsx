@@ -2,12 +2,12 @@ import { useContext } from 'react';
 import { Send, FileText } from 'lucide-react';
 import { ContentContext } from '../../context/content/ContentContext';
 import portrait from '/portrait-cutout.png';
-import type { NavItem } from '../nav/Nav';
+import type { SectionMenuItem } from '../sectionMenu/SectionMenu';
 import './header.css';
 
 export interface HeaderProps {
   title: string;
-  menu: NavItem[];
+  menu: SectionMenuItem[];
 }
 
 export default function Header({ title, menu }: HeaderProps) {
@@ -26,9 +26,12 @@ export default function Header({ title, menu }: HeaderProps) {
         <p className="hero-subtitle text primary dark">{hero.subtitle}</p>
         <nav className="hero-menu" aria-label="Sections">
           <ul>
-            {menu.map(item => (
-              <li key={item.id}>
-                <a href={`#${item.id}`}>{item.text}</a>
+            {menu.map(({ id, text, icon: Icon }) => (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  <span className="hero-menu-text">{text}</span>
+                  <Icon size={16} aria-hidden="true" />
+                </a>
               </li>
             ))}
           </ul>
