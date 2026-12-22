@@ -22,17 +22,17 @@
 .service-card {
   --card-color: var(--secondary);
   --card-tint: var(--secondary-tint);
-  --card-deep: var(--secondary-deep);
+  --card-deep: var(--ink);
 }
 .service-card:nth-child(3n + 2) {
   --card-color: var(--accent);
-  --card-tint: #FFE9E0;
-  --card-deep: #A8401A;
+  --card-tint: var(--accent-tint);
+  --card-deep: var(--ink);
 }
 .service-card:nth-child(3n + 3) {
   --card-color: var(--highlight);
   --card-tint: var(--highlight-tint);
-  --card-deep: var(--highlight-deep);
+  --card-deep: var(--ink);
 }
 .service-card::before {
   content: '';

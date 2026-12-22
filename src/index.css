@@ -19,8 +19,8 @@
   --accent-color-light: #007BFF;
   --border-color-light: #E0E0E0;
 
-  --background-color-dark: #4F4F4F;
-  --primary-text-color-dark: #FBEAEB;
+  --background-color-dark: #3A4449;  /* slate */
+  --primary-text-color-dark: #E8E4DE; /* mist */
   --secondary-text-color-dark: #EE6C4D;
   --accent-color-dark: #2F3C7E;
   --border-color-dark: #333333;
@@ -113,23 +113,26 @@ button.light:hover {
    Design polish: shared tokens, motion and accessibility helpers
 ------------------------------------------------------------------- */
 :root {
-  /* palette: coral leads, teal and navy (from the portrait) support, gold highlights */
+  /* palette: three brand colors and three muted ones */
   --accent: #FF7F50;          /* coral: main button, key phrases */
   --accent-strong: #EE6C4D;
   --accent-soft: rgba(255, 127, 80, 0.12);
-  --secondary: #7CC6BC;       /* lagoon teal: icons, links, second button */
-  --secondary-deep: #1F6B63;  /* deep teal: teal text and icons on white */
+  --accent-tint: #F6D9CC;
+  --secondary: #7CC6BC;       /* lagoon: icons, links, second button */
   --secondary-soft: rgba(124, 198, 188, 0.14);
-  --secondary-tint: #E3F3F0;
-  --highlight: #F4C55C;       /* sunflower: small highlights */
-  --highlight-deep: #7A5A0B;
-  --highlight-tint: #FDF1D6;
-  --ink: #24343B;             /* harbor navy: nav bar, text on white */
-  --card-bg: #FFFFFF;
-  --card-border: #ECECEC;
-  --card-divider: #F0F0F0;
-  --card-text: #333333;
-  --card-muted: #666666;
+  --secondary-tint: #D3ECE8;
+  --ink: #24343B;             /* harbor: nav bar, text and icons on light cards */
+  --slate: #3A4449;           /* page background */
+  --slate-deep: #343D42;      /* alternate band */
+  --highlight: #D8C3A0;       /* sand: tags, small accents */
+  --highlight-tint: #EDE2CF;
+  --mist: #E8E4DE;            /* body text on slate, card background */
+  --muted-text: #CFCAC2;      /* secondary text on slate */
+  --card-bg: var(--mist);
+  --card-border: rgba(36, 52, 59, 0.08);
+  --card-divider: rgba(36, 52, 59, 0.12);
+  --card-text: var(--ink);
+  --card-muted: #4D5A60;
   --card-radius: 12px;
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.12);
   --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.22);

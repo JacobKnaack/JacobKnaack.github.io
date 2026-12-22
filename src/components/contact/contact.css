@@ -129,7 +129,7 @@ a.contact-detail-value:hover {
   box-sizing: border-box;
   margin: 0 auto;
   padding: 20px;
-  background-color: #f0f0f0;
+  background-color: var(--mist);
   border-top: 4px solid var(--secondary);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-md);
@@ -236,7 +236,7 @@ textarea {
 input[type='email']:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--secondary-deep);
+  border-color: var(--ink);
   box-shadow: 0 0 0 3px var(--secondary-soft);
 }
 input[type='email'],
