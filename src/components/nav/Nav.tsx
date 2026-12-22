@@ -1,96 +1,52 @@
 import React from 'react';
-import { Menu, X } from 'lucide-react';
+import { Send } from 'lucide-react';
+import { usePastHero, useActiveSection } from '../../hooks/useSectionNav';
 import './nav.css';
 
 export type NavItem = {
-  url: string;
+  id: string;
   text: string;
 }
 
 export interface NavProps {
   title: string;
   items: NavItem[];
+  /** every section id, so no link stays highlighted on a section the bar doesn't list */
+  sectionIds: string[];
 }
 
-export default function Nav({ title, items }: NavProps): React.ReactElement {
-  const [modalNavActive, setModalNavActive] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
-  const [activeId, setActiveId] = React.useState('');
-
-  const handleModalNav = () => {
-    setModalNavActive(navActive => !navActive);
-  }
-
-  // shrink + deepen the nav shadow once the page is scrolled
-  React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // highlight the nav link of the section currently in view
-  React.useEffect(() => {
-    const sections = items
-      .filter(item => item.url.startsWith('#'))
-      .map(item => document.getElementById(item.url.slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (!('IntersectionObserver' in window) || sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' }
-    );
-    sections.forEach(section => observer.observe(section));
-
-    const onTop = () => { if (window.scrollY < 200) setActiveId(''); };
-    window.addEventListener('scroll', onTop, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', onTop);
-    };
-  }, [items]);
-
-  const isActive = (item: NavItem) =>
-    item.url === '/' ? activeId === '' : item.url === `#${activeId}`;
+/**
+ * The top bar. It stays hidden on the home section, where the hero shows its
+ * own menu, and slides in once the page is scrolled past it.
+ */
+export default function Nav({ title, items, sectionIds }: NavProps): React.ReactElement {
+  const visible = usePastHero();
+  const activeId = useActiveSection(sectionIds);
 
   return (
-    <div id="nav-container" className={scrolled ? 'scrolled' : ''}>
+    <div id="nav-container" className={visible ? 'visible' : ''} aria-hidden={!visible}>
       <div id="nav-content">
-        <a href="/" className="nav-title-link">
-          <h1 id="nav-title" className="display">{title}</h1>
+        <a href="#Header" className="nav-title-link">
+          <span id="nav-title" className="display">{title}</span>
         </a>
-        <button
-          onClick={handleModalNav}
-          className="modal-button"
-          aria-label={modalNavActive ? 'Close menu' : 'Open menu'}
-          aria-expanded={modalNavActive}
-        >
-          {modalNavActive ? <X size={26} /> : <Menu size={26} />}
-        </button>
-        <div className={`modal-background ${modalNavActive ? 'active' : ''}`} onClick={handleModalNav}></div>
-        <nav className="nav-items">
-          <ul className={`nav-item-list ${!modalNavActive ? 'hidden' : ''}`}>
-            {items.map((item, idx) => (
-              <li
-                className="nav-item"
-                key={idx}
-                onClick={() => setModalNavActive(false)}>
-                  <a
-                    className={`nav-link text ${isActive(item) ? 'active' : ''}`}
-                    aria-current={isActive(item) ? 'true' : undefined}
-                    href={item.url}>
-                      {item.text}
-                  </a>
+        <nav className="nav-items" aria-label="Sections">
+          <ul className="nav-item-list">
+            {items.map(item => (
+              <li className="nav-item" key={item.id}>
+                <a
+                  className={`nav-link ${activeId === item.id ? 'active' : ''}`}
+                  aria-current={activeId === item.id ? 'true' : undefined}
+                  href={`#${item.id}`}>
+                  {item.text}
+                </a>
               </li>
-              ))}
+            ))}
           </ul>
         </nav>
+        <a className="button-link nav-cta" href="#Contact">
+          <Send size={16} aria-hidden="true" />
+          Contact Me
+        </a>
       </div>
     </div>
   )
