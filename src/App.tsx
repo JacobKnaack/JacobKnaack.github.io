@@ -8,6 +8,7 @@ import Experience from './components/experience/Experience';
 import Contact from './components/contact/Contact';
 import SectionMenu from './components/sectionMenu/SectionMenu';
 import useRevealOnScroll from './hooks/useRevealOnScroll';
+import useContactShortcut from './hooks/useContactShortcut';
 import './App.css';
 
 // every section, in page order (the floating section menu lists them all)
@@ -24,6 +25,7 @@ const menuItems = sections.filter(s => s.id !== 'Header' && s.id !== 'Contact');
 
 function App() {
   useRevealOnScroll();
+  useContactShortcut();
 
   return (
     <>
