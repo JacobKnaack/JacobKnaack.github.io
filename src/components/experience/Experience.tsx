@@ -2,17 +2,18 @@ import React, { useCallback, useContext, useEffect, useRef, useState } from 'rea
 import { Briefcase, Building2, CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ContentContext } from '../../context/content/ContentContext';
 import SectionHeader from '../common/SectionHeader';
+import CheckList from '../common/CheckList';
 import './experience.css';
 
 interface CardProps {
   date: string;
   title: string;
   subtitle: string;
-  description: string;
+  highlights: string[];
   current: boolean;
 }
 
-const Card = ({ date, title, subtitle, description, current }: CardProps) => {
+const Card = ({ date, title, subtitle, highlights, current }: CardProps) => {
   return (
     <div className={`card ${current ? 'card-current' : ''}`}>
       <div className="card-header">
@@ -27,7 +28,7 @@ const Card = ({ date, title, subtitle, description, current }: CardProps) => {
         </p>
       </div>
       <div className="card-body">
-        <p className="card-description text">{description}</p>
+        <CheckList className="card-highlights" items={highlights} />
       </div>
     </div>
   )
@@ -99,7 +100,7 @@ export default function Experience() {
       <SectionHeader
         icon={<Briefcase size={24} />}
         eyebrow="Where I've worked"
-        title="My Experiences"
+        title="My Experience"
         description={content.experience_description}
       />
       <div className="card-list-container reveal">
@@ -131,7 +132,7 @@ export default function Experience() {
                   date={`${experience.dates.start} – ${experience.dates.end}`}
                   title={experience.title}
                   subtitle={experience.company}
-                  description={experience.description}
+                  highlights={experience.highlights}
                   current={experience.dates.end.toLowerCase() === 'current'}
                 />
               </li>

@@ -2,14 +2,15 @@ import { createContext } from 'react';
 
 export type Service = {
   name: string;
-  description: string;
+  tagline: string;
+  highlights: string[];
 }
 
 export type Experience = {
   dates: ExperienceDate,
   title: string;
   company: string;
-  description: string;
+  highlights: string[];
 }
 
 export type ExperienceDate = {

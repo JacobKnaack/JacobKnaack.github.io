@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { Server, GraduationCap, Rocket, Sparkles, LayoutGrid } from 'lucide-react';
 import { ContentContext } from '../../context/content/ContentContext';
 import SectionHeader from '../common/SectionHeader';
+import CheckList from '../common/CheckList';
 import { revealDelay } from '../../hooks/useRevealOnScroll';
 import './services.css';
 
@@ -38,8 +39,9 @@ export default function Services() {
                 <div className="service-card-header">
                   <span className="service-icon" aria-hidden="true">{nameToIcon(service.name)}</span>
                   <h3 className="title display">{service.name}</h3>
+                  <p className="service-tagline">{service.tagline}</p>
                 </div>
-                <p className="description text">{service.description}</p>
+                <CheckList className="service-highlights" items={service.highlights} />
               </li>
             )
           })}

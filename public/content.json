@@ -18,16 +18,35 @@
   },
   "about_description": ["I enjoy working with clients and stakeholders to create products that are exciting, and unique, while keeping real world objectives in focus.", "I have a diverse background in Psychology, Research, Education, Software and Computer Science."],
   "service_description": ["Here's what I can do for you."],
-  "services": [{
+  "services": [
+    {
       "name": "Web Services",
-      "description": "I build web services that are custom to your requirements.  Everything from User Interfaces on Desktop, Mobile, and Web Browser, all the way to micro and monolithic server software."
-    },{
+      "tagline": "Built to your requirements",
+      "highlights": [
+        "User interfaces for desktop, mobile and the browser",
+        "Micro and monolithic server software",
+        "React, TypeScript, Node and AWS"
+      ]
+    },
+    {
       "name": "Education",
-      "description": "I train individuals young and old in a wide range of skills. Skills like Programming and Engineering fundamentals, Data Structures and Algorithms, Web Development and Career Prep."
-    },{
+      "tagline": "Training for learners young and old",
+      "highlights": [
+        "Programming and engineering fundamentals",
+        "Data structures and algorithms",
+        "Web development and career prep"
+      ]
+    },
+    {
       "name": "Product Development",
-      "description": "I assist teams in planning and implementing solutions for potential customers. I work directly with customers and stakeholders to understand problems and requirements to produce great products."
-  }],
+      "tagline": "From problem to product",
+      "highlights": [
+        "Plan solutions with teams for their customers",
+        "Work directly with customers and stakeholders",
+        "Turn requirements into products people use"
+      ]
+    }
+  ],
   "project_description": ["Software projects that I have contributed to."],
   "experience_description": ["My most recent work."],
   "experiences": [
@@ -36,9 +55,13 @@
         "start": "2024",
         "end": "current"
       },
-      "title": "Frontend Developer",
+      "title": "Lead Frontend Developer",
       "company": "Hostwinds",
-      "description": "Building frontend solutions with industry standard frameworks and tools to support Hostwinds web services and customers."
+      "highlights": [
+        "Lead developer on 2 customer facing web apps and an admin dashboard",
+        "Maintain CI/CD and builds for about 10 internal libraries and tools",
+        "Lead initiatives to reduce build time and improve developer experience"
+      ]
     },
     {
       "dates": {
@@ -47,7 +70,11 @@
       },
       "title": "Lead Instructor / Curriculum Developer",
       "company": "Code Fellows",
-      "description": "Teaching Web Development and Software Engineering to job seekers.  Created and maintained licensed curriculum from basic to advanced engineering skills."
+      "highlights": [
+        "Taught basic to advanced full stack engineering courses",
+        "Wrote licensed curriculum used by schools in 4 US states and Jordan",
+        "Built utilities and tools for students and teaching staff"
+      ]
     },
     {
       "dates": {
@@ -56,23 +83,37 @@
       },
       "title": "Software Developer",
       "company": "Strive Tech",
-      "description": "Assisted product team in developing their mobile app.  Worked with hardware engineers and designers to engineer services and interfaces for wearable technologies."
-    }, {
+      "highlights": [
+        "Built mobile app features with React Native and NestJS",
+        "Worked with hardware engineers and designers on wearable tech",
+        "Set up end to end tests with Detox and GitLab CI/CD"
+      ]
+    },
+    {
       "dates": {
         "start": "2018",
         "end": "2019"
       },
       "title": "Platform Evangelist",
       "company": "Cosmic JS",
-      "description": "Building apps to run on the Cosmic JS platform. Create content to evangelize products produced by Cosmic JS."
-    }, {
+      "highlights": [
+        "Built and deployed apps on the Cosmic JS platform",
+        "Published templates for SMS messaging, portfolios and docs",
+        "Wrote blog posts promoting Cosmic JS solutions"
+      ]
+    },
+    {
       "dates": {
         "start": "2016",
         "end": "2019"
       },
       "title": "Software Engineer",
       "company": "BluOrbit",
-      "description": "Working with small businesses to build and maintain software solutions for a wide range of needs."
+      "highlights": [
+        "Maintained the Node.js back end, web app and mobile app",
+        "Led projects for tax reporting, chat messaging and mobile",
+        "Built software with small businesses for a wide range of needs"
+      ]
     }
   ],
   "contact_description": ["Let's connect!  If there is something I can help you with, please reach out."],

@@ -82,12 +82,15 @@
   margin: 16px 0 0 0;
   color: var(--card-text);
 }
-.service-card .description {
-  font-size: 1.1rem;
-  line-height: 1.6;
+.service-card .service-tagline {
+  margin: 8px 0 0 0;
+  font-size: 1rem;
+  font-style: italic;
   color: var(--card-muted);
-  text-align: left;
-  margin: 0;
+}
+.service-card .service-highlights {
+  --check-tint: var(--card-tint);
+  font-size: 1rem;
 }
 
 @media (max-width: 1200px) {
